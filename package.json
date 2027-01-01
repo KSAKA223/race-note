@@ -1,0 +1,11 @@
+{
+  "name": "race-note",
+  "version": "1.0.0",
+  "description": "マラソン大会の申込締切を管理するWebアプリ「大会ノート」",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "python3 -m http.server 8000 --bind 127.0.0.1 --directory site",
+    "test": "node --test"
+  }
+}

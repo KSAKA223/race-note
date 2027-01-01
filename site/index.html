@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="マラソン大会の申込締切を管理するノート">
+  <title>大会ノート</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <h1>大会ノート</h1>
+    <p>マラソン大会の申込締切を、近い順に確認できます。</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="form-title">
+      <h2 id="form-title">大会を登録</h2>
+      <form id="race-form" novalidate>
+        <div class="field field-name">
+          <label for="name">大会名</label>
+          <input id="name" name="name" type="text" maxlength="100" autocomplete="off" required>
+        </div>
+        <div class="field">
+          <label for="race-date">開催日</label>
+          <input id="race-date" name="raceDate" type="date" max="9999-12-31" required>
+        </div>
+        <div class="field">
+          <label for="deadline">申込締切</label>
+          <input id="deadline" name="deadline" type="date" max="9999-12-31" required>
+        </div>
+        <button class="primary" type="submit">登録する</button>
+        <p id="form-error" class="error" role="alert"></p>
+      </form>
+    </section>
+
+    <section aria-labelledby="list-title">
+      <h2 id="list-title" tabindex="-1">登録した大会</h2>
+      <p id="save-error" class="error" role="alert"></p>
+      <div id="empty" hidden>
+        <p>まだ大会がありません。上の欄から登録するか、架空の見本で試せます。</p>
+        <button id="add-samples" type="button">見本を入れる</button>
+      </div>
+      <ul id="race-list"></ul>
+    </section>
+  </main>
+
+  <dialog id="delete-dialog" aria-labelledby="delete-message">
+    <form method="dialog">
+      <p id="delete-message"></p>
+      <div class="dialog-actions">
+        <button value="cancel">やめる</button>
+        <button class="danger" value="delete">削除する</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- 大会1件分のひな形。app.js がこれを複製して一覧に並べます -->
+  <template id="race-template">
+    <li class="race">
+      <p class="days"></p>
+      <div class="race-body">
+        <h3 class="race-name"></h3>
+        <dl>
+          <div><dt>申込締切</dt><dd class="race-deadline"></dd></div>
+          <div><dt>開催日</dt><dd class="race-date"></dd></div>
+        </dl>
+      </div>
+      <div class="race-actions">
+        <label><input type="checkbox" class="applied"> 申込済み</label>
+        <button type="button" class="delete">削除</button>
+      </div>
+    </li>
+  </template>
+</body>
+</html>

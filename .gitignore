@@ -1,0 +1,6 @@
+# Macが自動で作るファイル
+.DS_Store
+
+# 自分のパソコンだけの設定
+.claude/settings.local.json
+.env
