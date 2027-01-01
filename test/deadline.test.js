@@ -4,6 +4,7 @@ import {
   toDateString,
   daysUntil,
   formatDaysLeft,
+  isUrgent,
   sortByDeadline,
 } from "../site/deadline.js";
 
@@ -29,6 +30,17 @@ test("日数を表示用の文にする", () => {
   assert.equal(formatDaysLeft(10), "あと10日");
   assert.equal(formatDaysLeft(0), "今日が締切");
   assert.equal(formatDaysLeft(-3), "締切から3日経過");
+});
+
+test("未申込で締切まで7日以内の大会だけを目立たせる", () => {
+  const today = "2027-01-10";
+  const check = (deadline, applied) => isUrgent({ deadline, applied }, today);
+
+  assert.equal(check("2027-01-10", false), true, "当日");
+  assert.equal(check("2027-01-17", false), true, "残り7日");
+  assert.equal(check("2027-01-18", false), false, "残り8日");
+  assert.equal(check("2027-01-09", false), false, "締切を過ぎた");
+  assert.equal(check("2027-01-12", true), false, "申込済み");
 });
 
 test("締切が近い順に並べ、過ぎた大会は後ろにまとめる", () => {
