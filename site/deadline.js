@@ -2,6 +2,7 @@
 // 日付はすべて "2027-01-31" のような文字(YYYY-MM-DD)で受け渡します。
 
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
+const URGENT_DAYS = 7; // 残りがこの日数以内なら目立たせる
 
 // Date を、使っている端末の日付で "YYYY-MM-DD" にする
 export function toDateString(date) {
@@ -22,6 +23,13 @@ export function formatDaysLeft(days) {
   if (days === 0) return "今日が締切";
   if (days < 0) return `締切から${-days}日経過`;
   return `あと${days}日`;
+}
+
+// 赤く目立たせる大会かどうかを返す
+// 未申込で、締切が今日から URGENT_DAYS 日以内のときだけ true
+export function isUrgent(race, today) {
+  const days = daysUntil(race.deadline, today);
+  return !race.applied && days >= 0 && days <= URGENT_DAYS;
 }
 
 // 締切が近い順に並べた新しい配列を返す

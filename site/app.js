@@ -1,11 +1,9 @@
 // 画面の動きを担当するファイルです。
 // 計算は deadline.js、保存は storage.js、見本は sample.js に任せます。
 
-import { toDateString, daysUntil, formatDaysLeft, sortByDeadline } from "./deadline.js";
+import { toDateString, daysUntil, formatDaysLeft, isUrgent, sortByDeadline } from "./deadline.js";
 import { loadRaces, saveRaces, STORAGE_KEY } from "./storage.js";
 import { createSampleRaces } from "./sample.js";
-
-const URGENT_DAYS = 7; // 残りがこの日数以内なら目立たせる
 
 const form = document.querySelector("#race-form");
 const formError = document.querySelector("#form-error");
@@ -30,12 +28,11 @@ function formatDate(dateString) {
 function createRaceItem(race, today) {
   const item = template.content.firstElementChild.cloneNode(true);
   const days = daysUntil(race.deadline, today);
-  const isPast = days < 0;
 
   item.dataset.id = race.id;
   item.classList.toggle("is-applied", race.applied);
-  item.classList.toggle("is-past", isPast);
-  item.classList.toggle("is-urgent", !race.applied && !isPast && days <= URGENT_DAYS);
+  item.classList.toggle("is-past", days < 0);
+  item.classList.toggle("is-urgent", isUrgent(race, today));
 
   // textContent を使うと、入力された文字がHTMLとして実行されない
   item.querySelector(".days").textContent = formatDaysLeft(days);
