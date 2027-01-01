@@ -37,6 +37,10 @@ function createRaceItem(race, today) {
   // textContent を使うと、入力された文字がHTMLとして実行されない
   item.querySelector(".days").textContent = formatDaysLeft(days);
   item.querySelector(".race-name").textContent = race.name;
+  item.querySelector(".race-entry-start-row").hidden = !race.entryStart;
+  if (race.entryStart) {
+    item.querySelector(".race-entry-start").textContent = formatDate(race.entryStart);
+  }
   item.querySelector(".race-deadline").textContent = formatDate(race.deadline);
   item.querySelector(".race-date").textContent = formatDate(race.raceDate);
 
@@ -65,12 +69,19 @@ function updateRaces(nextRaces) {
 }
 
 // 入力に問題があれば { field, message } を返し、なければ null を返す
-function findInputError({ name, raceDate, deadline }) {
+function findInputError({ name, raceDate, entryStart, deadline }) {
   if (!name) return { field: "name", message: "大会名を入力してください。" };
   if (!raceDate) return { field: "raceDate", message: "開催日を正しく入力してください。" };
+  // 任意の欄なので空でもよいが、「年だけ」のような入力途中の日付は知らせる
+  if (form.elements.entryStart.validity.badInput) {
+    return { field: "entryStart", message: "申込開始日を正しく入力するか、空にしてください。" };
+  }
   if (!deadline) return { field: "deadline", message: "申込締切を正しく入力してください。" };
   if (deadline > raceDate) {
     return { field: "deadline", message: "申込締切は、開催日と同じ日か、それより前にしてください。" };
+  }
+  if (entryStart > deadline) {
+    return { field: "entryStart", message: "申込開始日は、申込締切と同じ日か、それより前にしてください。" };
   }
   return null;
 }
@@ -81,11 +92,12 @@ form.addEventListener("submit", (event) => {
   const input = {
     name: form.elements.name.value.trim(),
     raceDate: form.elements.raceDate.value,
+    entryStart: form.elements.entryStart.value,
     deadline: form.elements.deadline.value,
   };
   const error = findInputError(input);
 
-  for (const field of ["name", "raceDate", "deadline"]) {
+  for (const field of ["name", "raceDate", "entryStart", "deadline"]) {
     form.elements[field].setAttribute("aria-invalid", String(error?.field === field));
   }
   formError.textContent = error?.message ?? "";

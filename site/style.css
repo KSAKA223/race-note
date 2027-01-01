@@ -31,10 +31,11 @@ h2:focus { outline: none; }
 /* 登録欄 */
 #race-form {
   display: grid;
-  grid-template-columns: 1fr 1fr auto;
+  grid-template-columns: repeat(3, 1fr);
   gap: 1rem;
   align-items: end;
 }
+#race-form button { grid-column: -2 / -1; }
 .field { min-width: 0; }
 .field-name { grid-column: 1 / -1; }
 .field label { display: block; margin-bottom: 0.25rem; font-size: 0.9rem; font-weight: 600; }
