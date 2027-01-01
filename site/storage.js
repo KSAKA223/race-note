@@ -12,6 +12,8 @@ function isRace(value) {
     typeof value.name === "string" &&
     DATE_PATTERN.test(value.raceDate) &&
     DATE_PATTERN.test(value.deadline) &&
+    // 申込開始日は任意。この項目がない古いデータも読み込めるようにする
+    (!value.entryStart || DATE_PATTERN.test(value.entryStart)) &&
     typeof value.applied === "boolean"
   );
 }

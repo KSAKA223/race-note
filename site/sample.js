@@ -4,9 +4,9 @@
 import { toDateString } from "./deadline.js";
 
 const SAMPLES = [
-  { name: "みかづき湖ハーフマラソン(見本)", deadlineIn: 24, raceIn: 95, applied: false },
-  { name: "ひつじ雲高原マラソン(見本)", deadlineIn: 5, raceIn: 68, applied: false },
-  { name: "こはく海岸10kmラン(見本)", deadlineIn: 12, raceIn: 54, applied: true },
+  { name: "みかづき湖ハーフマラソン(見本)", entryStartIn: 3, deadlineIn: 24, raceIn: 95, applied: false },
+  { name: "ひつじ雲高原マラソン(見本)", entryStartIn: -25, deadlineIn: 5, raceIn: 68, applied: false },
+  { name: "こはく海岸10kmラン(見本)", entryStartIn: -18, deadlineIn: 12, raceIn: 54, applied: true },
 ];
 
 function addDays(date, days) {
@@ -18,6 +18,7 @@ export function createSampleRaces(now) {
     id: crypto.randomUUID(),
     name: sample.name,
     raceDate: toDateString(addDays(now, sample.raceIn)),
+    entryStart: toDateString(addDays(now, sample.entryStartIn)),
     deadline: toDateString(addDays(now, sample.deadlineIn)),
     applied: sample.applied,
   }));

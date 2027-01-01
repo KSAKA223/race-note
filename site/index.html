@@ -28,6 +28,10 @@
           <input id="race-date" name="raceDate" type="date" max="9999-12-31" required>
         </div>
         <div class="field">
+          <label for="entry-start">申込開始日(任意)</label>
+          <input id="entry-start" name="entryStart" type="date" max="9999-12-31">
+        </div>
+        <div class="field">
           <label for="deadline">申込締切</label>
           <input id="deadline" name="deadline" type="date" max="9999-12-31" required>
         </div>
@@ -64,6 +68,7 @@
       <div class="race-body">
         <h3 class="race-name"></h3>
         <dl>
+          <div class="race-entry-start-row"><dt>申込開始</dt><dd class="race-entry-start"></dd></div>
           <div><dt>申込締切</dt><dd class="race-deadline"></dd></div>
           <div><dt>開催日</dt><dd class="race-date"></dd></div>
         </dl>
